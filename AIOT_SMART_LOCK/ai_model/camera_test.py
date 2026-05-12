@@ -1,0 +1,21 @@
+import cv2
+
+cam = cv2.VideoCapture(0)
+
+while True:
+
+    ret, frame = cam.read()
+
+    if not ret:
+        print("Cannot access camera")
+        break
+
+    cv2.imshow("AIoT Smart Lock Camera", frame)
+
+    key = cv2.waitKey(1)
+
+    if key == 27:
+        break
+
+cam.release()
+cv2.destroyAllWindows()
